@@ -32,7 +32,12 @@ CREATE POLICY "Allow All Delete"
 -- Ensure buckets are public
 UPDATE storage.buckets SET public = true WHERE id IN ('artworks', 'categories', 'site-assets', 'service-images');
 
--- 2. DISABLE RLS ON PORTFOLIO TABLES & FIX PROFILES SELECT POLICY
+-- 2. GRANT SCHEMA/TABLE PERMISSIONS & FIX PROFILES SELECT POLICY
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO anon;
+GRANT INSERT ON public.contact_messages TO anon;
+
 DROP POLICY IF EXISTS "Users can view their own profile or admins can view all" ON public.profiles;
 DROP POLICY IF EXISTS "Users can view their own profile" ON public.profiles;
 CREATE POLICY "Users can view their own profile"
