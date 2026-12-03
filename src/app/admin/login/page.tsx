@@ -1,14 +1,13 @@
 "use client";
 
-import React, { useState, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import React, { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 import { Lock, Mail, Loader2, AlertCircle, ArrowLeft } from "lucide-react";
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirectTo") || "/admin";
   const errorParam = searchParams.get("error");
@@ -21,6 +20,13 @@ function LoginForm() {
   );
 
   const supabase = createClient();
+
+  useEffect(() => {
+    if (errorParam === "unauthorized") {
+      setErrorMsg("Access denied. Admin privileges required.");
+      setLoading(false);
+    }
+  }, [errorParam]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,15 +60,17 @@ function LoginForm() {
           console.warn("Profile fetch note:", profileErr);
         }
 
-        if (profile && profile.role !== "admin" && profile.role !== "editor") {
+        if (!profile || (profile.role !== "admin" && profile.role !== "editor")) {
           await supabase.auth.signOut();
-          setErrorMsg("Account does not have admin permissions.");
+          setErrorMsg("Account does not have admin permissions (missing role = 'admin' in profiles).");
           setLoading(false);
           return;
         }
 
-        router.push(redirectTo);
-        router.refresh();
+        window.location.assign(redirectTo);
+      } else {
+        setErrorMsg("Sign in failed. Please try again.");
+        setLoading(false);
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Failed to sign in";
