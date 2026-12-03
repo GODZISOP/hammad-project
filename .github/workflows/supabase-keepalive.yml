@@ -12,8 +12,8 @@ jobs:
     steps:
       - name: Ping Supabase Database to Prevent Inactivity Pause
         env:
-          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://mlobidzdaxvxlnhgoidf.supabase.co' }}
-          SUPABASE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_gGMfPnbl5qk65Sn46C8dqA_wcJXKy0Q' }}
+          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://taajrsxwwfiudavtwvbu.supabase.co' }}
+          SUPABASE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_TKIxhDehGdLk0GO3PEEKDg_mgMSSkRE' }}
         run: |
           echo "Sending keep-alive ping to Supabase..."
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
