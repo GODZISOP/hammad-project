@@ -57,7 +57,10 @@ function LoginForm() {
           .single();
 
         if (profileErr && profileErr.code !== "PGRST116") {
-          console.warn("Profile fetch note:", profileErr);
+          await supabase.auth.signOut();
+          setErrorMsg(`Profile check error: ${profileErr.message}`);
+          setLoading(false);
+          return;
         }
 
         if (!profile || (profile.role !== "admin" && profile.role !== "editor")) {

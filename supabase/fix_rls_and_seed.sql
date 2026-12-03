@@ -32,7 +32,13 @@ CREATE POLICY "Allow All Delete"
 -- Ensure buckets are public
 UPDATE storage.buckets SET public = true WHERE id IN ('artworks', 'categories', 'site-assets', 'service-images');
 
--- 2. DISABLE RLS ON PORTFOLIO TABLES (Zero database permission errors forever)
+-- 2. DISABLE RLS ON PORTFOLIO TABLES & FIX PROFILES SELECT POLICY
+DROP POLICY IF EXISTS "Users can view their own profile or admins can view all" ON public.profiles;
+DROP POLICY IF EXISTS "Users can view their own profile" ON public.profiles;
+CREATE POLICY "Users can view their own profile"
+  ON public.profiles FOR SELECT
+  USING (auth.uid() = id);
+
 ALTER TABLE public.categories DISABLE ROW LEVEL SECURITY;
 ALTER TABLE public.artworks DISABLE ROW LEVEL SECURITY;
 ALTER TABLE public.artwork_images DISABLE ROW LEVEL SECURITY;
