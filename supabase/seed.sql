@@ -187,7 +187,7 @@ ON CONFLICT (slug) DO UPDATE SET
 INSERT INTO public.services (id, title, slug, description, icon, sort_order, is_active)
 VALUES
   (
-    's0000000-0000-0000-0000-000000000001',
+    'd0000000-0000-0000-0000-000000000001',
     'Custom Character Design',
     'custom-character-design',
     'From rough brainstorm sketch to finished splash art and detailed costume turnaround sheets for games and books.',
@@ -196,7 +196,7 @@ VALUES
     true
   ),
   (
-    's0000000-0000-0000-0000-000000000002',
+    'd0000000-0000-0000-0000-000000000002',
     'VTuber Models & Rigging',
     'vtuber-models',
     'High-resolution Live2D cut models with precise layer separation, physics rigging, and expressive facial toggles.',
@@ -205,7 +205,7 @@ VALUES
     true
   ),
   (
-    's0000000-0000-0000-0000-000000000003',
+    'd0000000-0000-0000-0000-000000000003',
     'VRChat Avatar Creation',
     'vrchat-avatar-creation',
     'Custom Unity setup, quest compatibility options, dynamic bone physics, and custom emote wheel integration.',
@@ -214,7 +214,7 @@ VALUES
     true
   ),
   (
-    's0000000-0000-0000-0000-000000000004',
+    'd0000000-0000-0000-0000-000000000004',
     'Stream Overlays & Branding',
     'stream-overlays-branding',
     'Complete broadcast packages including Starting, BRB, and Ending screens, camera borders, and stinger transitions.',
@@ -223,7 +223,7 @@ VALUES
     true
   ),
   (
-    's0000000-0000-0000-0000-000000000005',
+    'd0000000-0000-0000-0000-000000000005',
     'Illustrated Book Covers',
     'illustrated-book-covers',
     'Front, spine, and back cover layouts formatted for Amazon KDP, IngramSpark, and luxury hardcovers.',
@@ -232,7 +232,7 @@ VALUES
     true
   ),
   (
-    's0000000-0000-0000-0000-000000000006',
+    'd0000000-0000-0000-0000-000000000006',
     'Custom Emotes & Badges',
     'custom-emotes-badges',
     'Pixel-perfect illustrated emotes delivered in all required sub badge and emote resolutions.',
